@@ -1,0 +1,19 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+a = 1.0          # lattice constant (spacing between atoms)
+n = 10            # number of atoms along each direction
+
+x = np.arange(n) * a
+y = np.arange(n) * a
+
+X, Y = np.meshgrid(x, y)
+
+plt.figure(figsize=(6, 6))
+plt.scatter(X, Y, s=30)
+plt.xlabel('x')
+plt.ylabel('y')
+plt.title(f'{n}x{n} square lattice, a={a}')
+plt.gca().set_aspect('equal')   # keeps squares looking square, not stretched
+plt.savefig('2d_square_lattice.png')
+plt.show()
